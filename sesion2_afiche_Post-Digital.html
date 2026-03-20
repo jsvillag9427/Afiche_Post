@@ -1,0 +1,2795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 2 · Del Afiche Impreso al Post Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0A0A0A;
+  --white: #F5F0E8;
+  --yellow: #FFE600;
+  --cyan: #00E5FF;
+  --red: #FF2D55;
+  --purple: #B054FF;
+  --green: #00FF94;
+  --gray: #1A1A1A;
+  --gray2: #2A2A2A;
+  --gray3: #444;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--black);
+  font-family: 'Outfit', sans-serif;
+  color: var(--white);
+  overflow: hidden;
+  user-select: none;
+  margin: 0; padding: 0;
+}
+
+/* ── PRESENTATION WRAPPER ── */
+#app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ── SLIDES ── */
+.slides-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 72px 60px 72px;
+  overflow: hidden;
+}
+
+/* ── NAVIGATION ── */
+#nav {
+  display: none;
+}
+
+/* ── PROGRESS BAR ── */
+#progress {
+  position: absolute;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--yellow);
+  transition: width 0.5s ease;
+  z-index: 101;
+}
+
+/* ── SLIDE LABEL ── */
+.slide-label {
+  position: absolute;
+  top: 16px; right: 24px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gray3);
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 1 — PORTADA
+══════════════════════════════════════ */
+.s1-bg {
+  background: var(--black);
+  justify-content: center;
+  align-items: flex-start;
+}
+.s1-stripe {
+  position: absolute;
+  top: 0; right: 0;
+  width: 45%;
+  height: 100%;
+  background: var(--yellow);
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  z-index: 0;
+}
+.s1-content { position: relative; z-index: 1; max-width: 58%; }
+.s1-tag {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+  padding: 6px 16px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+  text-transform: uppercase;
+}
+.s1-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 8vw, 110px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.s1-title span { color: var(--yellow); }
+.s1-sub {
+  font-size: 20px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.7);
+  line-height: 1.5;
+  max-width: 500px;
+  margin-bottom: 36px;
+}
+.s1-meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--gray3);
+  letter-spacing: 1px;
+}
+.s1-deco {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.s1-year {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 160px;
+  line-height: 1;
+  color: rgba(0,0,0,0.25);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 8px;
+}
+.s1-arrow {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--gray3);
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 0.4; } 50% { opacity: 1; }
+}
+
+/* ══════════════════════════════════════
+   SLIDE 2 — OBJETIVO
+══════════════════════════════════════ */
+.s2-bg { background: var(--black); }
+.objective-card {
+  border: 1px solid var(--gray3);
+  border-radius: 4px;
+  padding: 48px 56px;
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+  background: var(--gray);
+}
+.objective-card::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 60px;
+  width: 120px; height: 4px;
+  background: var(--yellow);
+}
+.obj-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--yellow);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.obj-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.4;
+  color: var(--white);
+  margin-bottom: 40px;
+}
+.obj-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.obj-item {
+  background: var(--gray2);
+  border-radius: 4px;
+  padding: 20px 24px;
+  border-left: 3px solid var(--cyan);
+}
+.obj-item-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--cyan);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.obj-item-text {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(245,240,232,0.8);
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 3 — ACTIVIDAD INICIO
+══════════════════════════════════════ */
+.s3-bg { background: #0D0D0D; }
+.activity-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+.activity-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--red);
+  color: white;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 3px;
+  padding: 8px 20px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.activity-tag span { font-size: 16px; }
+.activity-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 6vw, 80px);
+  color: var(--white);
+  letter-spacing: 2px;
+}
+.activity-title em { color: var(--red); font-style: normal; }
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1000px;
+  width: 100%;
+}
+.quiz-card {
+  background: var(--gray2);
+  border: 2px solid var(--gray3);
+  border-radius: 4px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+}
+.quiz-card:hover { border-color: var(--yellow); transform: translateY(-3px); }
+.quiz-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--yellow);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.quiz-label {
+  font-size: 14px;
+  color: rgba(245,240,232,0.6);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.quiz-card.revealed { border-color: var(--green); }
+.quiz-card.revealed .quiz-label { color: var(--green); }
+.quiz-answer {
+  display: none;
+  font-size: 13px;
+  margin-top: 10px;
+  color: var(--green);
+  font-weight: 600;
+}
+.quiz-card.revealed .quiz-answer { display: block; }
+.quiz-instruction {
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  color: var(--gray3);
+  margin-top: 24px;
+  letter-spacing: 1px;
+}
+.timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gray2);
+  border: 1px solid var(--gray3);
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  color: var(--yellow);
+  margin-top: 16px;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 4 — CONTEXTO HISTÓRICO
+══════════════════════════════════════ */
+.s4-bg { background: var(--black); }
+.history-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+  max-width: 1100px;
+  width: 100%;
+  align-items: center;
+}
+.history-left {}
+.history-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 11vw, 160px);
+  line-height: 0.85;
+  color: var(--yellow);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.history-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--gray3);
+  text-transform: uppercase;
+}
+.history-right {}
+.history-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 4vw, 52px);
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.history-para {
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgba(245,240,232,0.75);
+  margin-bottom: 28px;
+}
+.history-para strong { color: var(--yellow); font-weight: 700; }
+.timeline {
+  display: flex;
+  gap: 0;
+  position: relative;
+  margin-top: 16px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--gray3);
+}
+.tl-item {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+.tl-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--yellow);
+  margin: 0 auto 10px;
+  position: relative;
+  z-index: 1;
+}
+.tl-year {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--yellow);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.tl-text {
+  font-size: 13px;
+  color: rgba(245,240,232,0.6);
+  line-height: 1.3;
+  padding: 0 4px;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 5 — MOVIMIENTOS (OVERVIEW)
+══════════════════════════════════════ */
+.s5-bg { background: var(--black); }
+.movements-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.movements-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 4.5vw, 62px);
+  color: var(--white);
+  letter-spacing: 3px;
+}
+.movements-title span { color: var(--cyan); }
+.movements-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 1100px;
+  width: 100%;
+}
+.mov-card {
+  border-radius: 6px;
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.mov-card:hover { transform: translateY(-6px); }
+.mov-card.bauhaus { background: #1A0A00; border: 2px solid #FF6B00; }
+.mov-card.artdeco  { background: #0A0A1A; border: 2px solid #C9A84C; }
+.mov-card.suizo    { background: #001A0A; border: 2px solid #00FF94; }
+.mov-card.popart   { background: #1A001A; border: 2px solid #FF2D55; }
+.mov-era {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.bauhaus .mov-era { color: #FF6B00; }
+.artdeco .mov-era { color: #C9A84C; }
+.suizo .mov-era   { color: #00FF94; }
+.popart .mov-era  { color: #FF2D55; }
+.mov-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--white);
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.mov-desc {
+  font-size: 14px;
+  color: rgba(245,240,232,0.65);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.mov-lema {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 3px;
+  line-height: 1.3;
+}
+.bauhaus .mov-lema { background: rgba(255,107,0,0.12); color: #FF6B00; }
+.artdeco .mov-lema { background: rgba(201,168,76,0.12); color: #C9A84C; }
+.suizo .mov-lema   { background: rgba(0,255,148,0.12); color: #00FF94; }
+.popart .mov-lema  { background: rgba(255,45,85,0.12); color: #FF2D55; }
+.mov-digital {
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgba(245,240,232,0.5);
+}
+.mov-digital strong { color: var(--white); }
+
+/* ══════════════════════════════════════
+   SLIDE 6 — BAUHAUS DEEP DIVE
+══════════════════════════════════════ */
+.s6-bg { background: #0D0500; }
+.deepdive-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 52px;
+  max-width: 1100px;
+  width: 100%;
+  align-items: center;
+}
+.dd-left {}
+.dd-movement-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dd-movement-tag::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 2px;
+}
+.bauhaus-tag { color: #FF6B00; }
+.bauhaus-tag::before { background: #FF6B00; }
+.artdeco-tag { color: #C9A84C; }
+.artdeco-tag::before { background: #C9A84C; }
+.suizo-tag { color: #00FF94; }
+.suizo-tag::before { background: #00FF94; }
+.dd-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 0.9;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+.dd-name span { display: block; }
+.dd-quote {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: clamp(20px, 2.5vw, 28px);
+  line-height: 1.4;
+  margin-bottom: 28px;
+  padding-left: 20px;
+  border-left: 3px solid #FF6B00;
+  color: rgba(245,240,232,0.9);
+}
+.dd-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dd-fact {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.dd-fact-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,107,0,0.15);
+  border: 1px solid #FF6B00;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.dd-fact-text {
+  font-size: 16px;
+  color: rgba(245,240,232,0.75);
+  line-height: 1.5;
+}
+.dd-fact-text strong { color: var(--white); }
+.dd-right {}
+.bauhaus-visual {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 340px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-areas:
+    "tri rect1"
+    "circ rect2";
+  gap: 12px;
+}
+.bv-shape {
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: rgba(0,0,0,0.6);
+}
+.bv-red    { background: #E63946; grid-area: tri; }
+.bv-blue   { background: #1D3557; grid-area: circ; }
+.bv-yellow { background: #FFD700; grid-area: rect1; }
+.bv-black  { background: #1A1A1A; border: 2px solid var(--gray3); grid-area: rect2; color: var(--gray3); }
+.bauhaus-label {
+  text-align: center;
+  margin-top: 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: rgba(255,107,0,0.6);
+  text-transform: uppercase;
+}
+.dd-digital-link {
+  margin-top: 24px;
+  background: rgba(255,107,0,0.1);
+  border: 1px solid rgba(255,107,0,0.3);
+  border-radius: 4px;
+  padding: 16px 20px;
+  font-size: 15px;
+  color: rgba(245,240,232,0.8);
+  text-align: center;
+}
+.dd-digital-link strong { color: #FF6B00; }
+
+/* ══════════════════════════════════════
+   SLIDE 7 — ART DECO
+══════════════════════════════════════ */
+.s7-bg { background: #08070F; }
+.artdeco-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.artdeco-frame {
+  border: 3px solid #C9A84C;
+  position: relative;
+  padding: 28px;
+  max-width: 260px;
+  text-align: center;
+}
+.artdeco-frame::before, .artdeco-frame::after {
+  content: '';
+  position: absolute;
+  background: #C9A84C;
+}
+.artdeco-frame::before {
+  top: 6px; left: 6px; right: 6px; bottom: 6px;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+.artdeco-inner {
+  position: relative; z-index: 1;
+}
+.artdeco-geo {
+  font-size: 60px;
+  margin-bottom: 8px;
+}
+.artdeco-word {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 8px;
+  color: #C9A84C;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 8 — DISEÑO SUIZO
+══════════════════════════════════════ */
+.s8-bg { background: #f5f0e8; }
+.s8-bg * { color: var(--black) !important; }
+.suizo-layout {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 52px;
+  max-width: 1100px;
+  width: 100%;
+  align-items: center;
+}
+.suizo-grid-demo {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+}
+.grid-lines {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(8, 40px);
+  gap: 8px;
+  opacity: 0.15;
+  position: absolute;
+  inset: 0;
+}
+.grid-line { border: 1px dashed #00FF94; }
+.suizo-poster {
+  background: #f5f0e8;
+  border: 3px solid #0A0A0A;
+  padding: 32px 28px;
+  min-height: 380px;
+  position: relative;
+}
+.sp-red-bar {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 8px;
+  background: var(--red);
+}
+.sp-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  color: var(--black) !important;
+  letter-spacing: 2px;
+  line-height: 0.9;
+  margin-top: 24px;
+  margin-bottom: 20px;
+}
+.sp-body {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #333 !important;
+  line-height: 1.8;
+  column-count: 2;
+  column-gap: 16px;
+}
+.sp-number {
+  position: absolute;
+  bottom: 24px; right: 24px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px;
+  color: rgba(0,0,0,0.1) !important;
+  line-height: 1;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 9 — AFICHE VS POST (COMPARACIÓN)
+══════════════════════════════════════ */
+.s9-bg { background: var(--black); }
+.compare-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.compare-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(34px, 4vw, 54px);
+  letter-spacing: 4px;
+  color: var(--white);
+}
+.compare-title span { color: var(--yellow); }
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  gap: 0;
+  max-width: 1100px;
+  width: 100%;
+  align-items: stretch;
+}
+.compare-col {
+  padding: 32px 28px;
+  border-radius: 6px;
+}
+.col-afiche {
+  background: linear-gradient(135deg, #1a0800, #2d1200);
+  border: 2px solid #FF6B00;
+}
+.col-post {
+  background: linear-gradient(135deg, #001020, #000d2e);
+  border: 2px solid var(--cyan);
+}
+.compare-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--gray3);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+.vs-circle {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.col-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.col-icon { font-size: 36px; }
+.col-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 3px;
+}
+.col-afiche .col-name { color: #FF6B00; }
+.col-post .col-name   { color: var(--cyan); }
+.col-definition {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: rgba(245,240,232,0.8);
+  margin-bottom: 24px;
+  line-height: 1.5;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 4px;
+}
+.compare-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.compare-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.cr-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  min-width: 90px;
+  padding-top: 2px;
+  opacity: 0.5;
+}
+.cr-value {
+  font-size: 14px;
+  color: rgba(245,240,232,0.85);
+  line-height: 1.4;
+  flex: 1;
+}
+.cr-value strong { color: var(--white); }
+.col-afiche .highlight { color: #FF6B00; font-weight: 700; }
+.col-post .highlight   { color: var(--cyan); font-weight: 700; }
+.compare-shared {
+  grid-column: 1 / -1;
+  margin-top: 20px;
+  background: rgba(255,230,0,0.08);
+  border: 1px solid rgba(255,230,0,0.25);
+  border-radius: 4px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.shared-icon { font-size: 24px; }
+.shared-text {
+  font-size: 16px;
+  color: var(--yellow);
+}
+.shared-text strong { font-weight: 700; }
+
+/* ══════════════════════════════════════
+   SLIDE 10 — REGLAS QUE NO CAMBIAN
+══════════════════════════════════════ */
+.s10-bg { background: var(--black); }
+.rules-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+.rules-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 4.5vw, 62px);
+  color: var(--white);
+  letter-spacing: 3px;
+}
+.rules-title span { color: var(--purple); }
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 1100px;
+  width: 100%;
+}
+.rule-card {
+  background: var(--gray);
+  border-radius: 6px;
+  padding: 18px 18px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--gray3);
+  transition: border-color 0.2s;
+}
+.rule-card:hover { border-color: var(--purple); }
+.rule-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  color: rgba(176,84,255,0.1);
+  line-height: 0.9;
+  position: absolute;
+  top: 8px; right: 12px;
+}
+.rule-icon { font-size: 28px; margin-bottom: 10px; }
+.rule-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.rule-desc {
+  font-size: 14px;
+  color: rgba(245,240,232,0.65);
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.rule-example {
+  font-size: 12px;
+  font-family: 'Space Mono', monospace;
+  color: var(--purple);
+  padding: 6px 10px;
+  background: rgba(176,84,255,0.1);
+  border-radius: 3px;
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 11 — ACTIVIDAD: EL REMAKE
+══════════════════════════════════════ */
+.s11-bg { background: #050510; }
+.remake-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  max-width: 1100px;
+  width: 100%;
+  align-items: start;
+}
+.remake-title-area { grid-column: 1 / -1; }
+.remake-big-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 7vw, 96px);
+  color: var(--white);
+  letter-spacing: 3px;
+  line-height: 0.9;
+  margin-bottom: 8px;
+}
+.remake-big-title span { color: var(--cyan); }
+.remake-sub {
+  font-size: 18px;
+  color: rgba(245,240,232,0.6);
+  font-weight: 300;
+}
+.steps-list {
+  background: var(--gray);
+  border: 1px solid var(--gray3);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.step-item {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--gray3);
+}
+.step-item:last-child { border-bottom: none; }
+.step-num {
+  background: var(--cyan);
+  color: var(--black);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  width: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-content {
+  padding: 14px 18px;
+}
+.step-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.step-desc {
+  font-size: 14px;
+  color: rgba(245,240,232,0.6);
+  line-height: 1.4;
+}
+.remake-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.spec-card {
+  background: var(--gray);
+  border: 1px solid var(--gray3);
+  border-radius: 6px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.spec-icon { font-size: 28px; flex-shrink: 0; }
+.spec-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray3);
+  margin-bottom: 4px;
+}
+.spec-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+}
+.spec-value span { color: var(--cyan); }
+.pair-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,229,255,0.1);
+  border: 1px solid rgba(0,229,255,0.3);
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--cyan);
+  letter-spacing: 1px;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 12 — LINKS Y TUTORIALES
+══════════════════════════════════════ */
+.s12-bg { background: var(--black); }
+.links-header { text-align: center; margin-bottom: 22px; }
+.links-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 4.5vw, 58px);
+  color: var(--white);
+  letter-spacing: 3px;
+}
+.links-title span { color: var(--red); }
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 1100px;
+  width: 100%;
+}
+.link-card {
+  background: var(--gray);
+  border: 1px solid var(--gray3);
+  border-radius: 6px;
+  padding: 16px 16px;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.link-card:hover { border-color: var(--red); transform: translateY(-3px); }
+.link-platform {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.yt-badge {
+  background: #FF0000;
+  color: white;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+.canva-badge {
+  background: #00C4CC;
+  color: white;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+.link-lang {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--gray3);
+  letter-spacing: 2px;
+}
+.link-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.link-desc {
+  font-size: 13px;
+  color: rgba(245,240,232,0.55);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.link-url {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--red);
+  word-break: break-all;
+  line-height: 1.4;
+}
+.link-use-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: rgba(255,45,85,0.1);
+  color: var(--red);
+  border: 1px solid rgba(255,45,85,0.25);
+  margin-top: 8px;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 13 — MINI-PROYECTO
+══════════════════════════════════════ */
+.s13-bg { background: var(--black); }
+.miniproj-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  max-width: 1100px;
+  width: 100%;
+  align-items: start;
+}
+.miniproj-title-area { grid-column: 1 / -1; }
+.miniproj-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 6vw, 80px);
+  letter-spacing: 3px;
+  color: var(--white);
+  line-height: 0.9;
+}
+.miniproj-big span { color: var(--green); }
+.miniproj-session {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.deliverable-list {
+  background: rgba(0,255,148,0.05);
+  border: 1px solid rgba(0,255,148,0.2);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.deliv-item {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0,255,148,0.1);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.deliv-item:last-child { border-bottom: none; }
+.deliv-check {
+  color: var(--green);
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.deliv-text { font-size: 15px; color: rgba(245,240,232,0.8); line-height: 1.4; }
+.deliv-text strong { color: var(--white); }
+.tools-box {
+  background: var(--gray);
+  border: 1px solid var(--gray3);
+  border-radius: 6px;
+  padding: 24px;
+}
+.tools-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.tools-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tool-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gray2);
+  border: 1px solid var(--gray3);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: rgba(245,240,232,0.8);
+  font-weight: 600;
+}
+.tool-chip-icon { font-size: 18px; }
+.grupo-badge {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(0,255,148,0.06);
+  border: 1px solid rgba(0,255,148,0.2);
+  border-radius: 6px;
+  padding: 14px 20px;
+}
+.grupo-icon { font-size: 32px; }
+.grupo-text { font-size: 17px; color: var(--white); }
+.grupo-text strong { color: var(--green); }
+
+/* ══════════════════════════════════════
+   SLIDE 14 — RÚBRICA
+══════════════════════════════════════ */
+.s14-bg { background: var(--black); }
+.rubric-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(44px, 5.5vw, 70px);
+  letter-spacing: 3px;
+  color: var(--white);
+  margin-bottom: 32px;
+  text-align: center;
+}
+.rubric-title span { color: var(--yellow); }
+.rubric-table {
+  max-width: 1000px;
+  width: 100%;
+  border: 1px solid var(--gray3);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.rubric-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2.5fr;
+  background: var(--yellow);
+  color: var(--black);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+.rh-cell { padding: 14px 20px; }
+.rubric-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2.5fr;
+  border-top: 1px solid var(--gray3);
+  transition: background 0.2s;
+}
+.rubric-row:hover { background: var(--gray); }
+.rr-cell { padding: 14px 20px; font-size: 15px; color: rgba(245,240,232,0.8); }
+.rr-cell:nth-child(2) {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--yellow);
+}
+.rubric-total {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--gray);
+  border: 1px solid var(--gray3);
+  border-radius: 6px;
+  max-width: 1000px;
+  width: 100%;
+}
+.total-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: var(--gray3);
+  text-transform: uppercase;
+}
+.total-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  color: var(--yellow);
+  line-height: 1;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 15 — CIERRE
+══════════════════════════════════════ */
+.s15-bg {
+  background: var(--black);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.cierre-bg-text {
+  position: absolute;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(120px, 20vw, 260px);
+  color: rgba(255,230,0,0.04);
+  letter-spacing: 10px;
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+}
+.cierre-content {
+  position: relative;
+  z-index: 1;
+}
+.cierre-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--yellow);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0.8;
+}
+.cierre-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 10vw, 130px);
+  line-height: 0.9;
+  letter-spacing: 3px;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.cierre-title .accent { color: var(--yellow); }
+.cierre-sub {
+  font-size: 22px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.65);
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+.cierre-words {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+.cw-pill {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--gray3);
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+}
+.cierre-cta {
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.cierre-line {
+  width: 48px; height: 1px;
+  background: var(--yellow);
+}
+
+/* ── KEYBOARD HINT ── */
+#kb-hint {
+  position: absolute;
+  bottom: 16px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--gray3);
+  letter-spacing: 1px;
+}
+.kbd {
+  background: var(--gray2);
+  border: 1px solid var(--gray3);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+/* ── ENTRANCE ANIMATIONS ── */
+.slide.active .anim-fade-up {
+  animation: fadeUp 0.6s ease forwards;
+}
+.slide.active .anim-fade-up:nth-child(1) { animation-delay: 0.1s; }
+.slide.active .anim-fade-up:nth-child(2) { animation-delay: 0.2s; }
+.slide.active .anim-fade-up:nth-child(3) { animation-delay: 0.3s; }
+.slide.active .anim-fade-up:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-fade-up { opacity: 0; }
+
+/* ── FULLSCREEN BUTTON ── */
+#fullscreen-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: rgba(26,26,26,0.85);
+  border: 1px solid var(--gray3);
+  color: rgba(68,68,68,0.8);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  cursor: pointer;
+  z-index: 200;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+  backdrop-filter: blur(8px);
+}
+#fullscreen-btn:hover { color: var(--yellow); border-color: rgba(255,230,0,0.4); }
+
+/* ── KEYBOARD HINT ── */
+#kb-hint {
+  position: absolute;
+  bottom: 16px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--gray3);
+  letter-spacing: 1px;
+}
+.kbd {
+  background: var(--gray2);
+  border: 1px solid var(--gray3);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+/* ── POSTER QUIZ CARDS (Slide 3) ── */
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1060px;
+  width: 100%;
+}
+.poster-card {
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid var(--gray3);
+  transition: border-color 0.25s, transform 0.2s;
+  position: relative;
+  background: var(--gray2);
+}
+.poster-card:hover { border-color: var(--yellow); transform: translateY(-4px); }
+.poster-card.revealed { border-color: var(--green); }
+.poster-visual {
+  height: 160px;
+  width: 100%;
+  overflow: hidden;
+}
+.poster-visual img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.poster-bottom {
+  padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.poster-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  color: var(--yellow);
+}
+.poster-question {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(245,240,232,0.5);
+  text-transform: uppercase;
+}
+.poster-reveal {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  text-align: center;
+}
+.poster-card.revealed .poster-reveal { display: flex; }
+.reveal-badge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+.reveal-badge.afiche { color: #FF6B00; }
+.reveal-badge.post   { color: var(--cyan); }
+.reveal-text {
+  font-size: 13px;
+  color: rgba(245,240,232,0.85);
+  line-height: 1.5;
+}
+.reveal-year {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--green);
+  margin-top: 10px;
+  letter-spacing: 2px;
+}
+/* CSS poster mockups */
+.mock-art-nouveau {
+  height: 160px;
+  background: linear-gradient(160deg, #2d1b00, #5c3a00);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 12px 10px;
+  font-family: 'DM Serif Display', serif;
+  border-bottom: 3px solid #C9A84C;
+}
+.art-nouveau-top { font-size: 11px; letter-spacing: 5px; color: #C9A84C; text-transform: uppercase; }
+.art-nouveau-mid { font-size: 38px; color: #F5E6C8; font-style: italic; line-height: 1; text-align: center; }
+.art-nouveau-frame {
+  width: 80%; height: 2px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+}
+.art-nouveau-bot { font-size: 10px; letter-spacing: 3px; color: rgba(201,168,76,0.6); text-transform: uppercase; }
+
+.mock-instagram {
+  height: 160px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 14px;
+  text-align: center;
+}
+.ig-username { font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.7); margin-bottom: 6px; letter-spacing: 1px; }
+.ig-title { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 24px; color: white; line-height: 1.1; margin-bottom: 8px; }
+.ig-cta { background: white; color: #764ba2; font-size: 10px; font-weight: 700; padding: 5px 14px; border-radius: 20px; letter-spacing: 1px; }
+.ig-hashtag { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 6px; font-family: 'Space Mono', monospace; }
+
+.mock-bauhaus {
+  height: 160px;
+  background: #F5F0E8;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+}
+.bauhaus-left-strip { background: #E63946; height: 100%; }
+.bauhaus-right { background: #F5F0E8; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; }
+.bauhaus-title-css { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; color: #0A0A0A; line-height: 0.9; }
+.bauhaus-year-css { font-family: 'Space Mono', monospace; font-size: 10px; color: #444; margin-top: 6px; }
+.bauhaus-circle { width: 60px; height: 60px; border-radius: 50%; background: #FFD700; margin: auto; }
+.bauhaus-bottom-bar { grid-column: 1/-1; background: #1D3557; height: 8px; }
+
+.mock-story {
+  height: 160px;
+  background: linear-gradient(180deg, #0A0A0A 0%, #111 60%, #1A0A00 100%);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 10px 12px;
+}
+.story-top { display: flex; align-items: center; gap: 8px; }
+.story-avatar { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg,#FF6B00,#FFE600); flex-shrink: 0; }
+.story-handle { font-family: 'Space Mono', monospace; font-size: 10px; color: white; letter-spacing: 1px; }
+.story-main { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--yellow); letter-spacing: 2px; line-height: 1; }
+.story-sub { font-size: 11px; color: rgba(255,255,255,0.6); }
+.story-bar { width: 60%; height: 3px; background: var(--yellow); border-radius: 2px; }
+
+.mock-swiss {
+  height: 160px;
+  background: white;
+  display: grid;
+  grid-template-rows: 6px 1fr auto;
+}
+.swiss-red { background: #E63946; }
+.swiss-body { padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; }
+.swiss-headline { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: #0A0A0A; letter-spacing: 3px; line-height: 1; }
+.swiss-sub { font-family: 'Space Mono', monospace; font-size: 9px; color: #333; margin-top: 6px; line-height: 1.6; }
+.swiss-footer { background: #0A0A0A; padding: 4px 10px; display: flex; justify-content: space-between; align-items: center; }
+.swiss-footer span { font-family: 'Space Mono', monospace; font-size: 9px; color: rgba(245,240,232,0.5); letter-spacing: 2px; }
+
+.mock-reels {
+  height: 160px;
+  background: #0A0A0A;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 10px 12px;
+  border-left: 3px solid #FF2D55;
+}
+.reels-tag { font-family: 'Space Mono', monospace; font-size: 9px; color: #FF2D55; letter-spacing: 3px; text-transform: uppercase; }
+.reels-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: white; letter-spacing: 2px; line-height: 1; }
+.reels-stats { display: flex; gap: 12px; font-family: 'Space Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.45); }
+.reels-dot { color: #FF2D55; }
+
+/* ══════════════════════════════════════
+   MOBILE RESPONSIVE — max 768px
+══════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* Base slide */
+  .slide {
+    padding: 56px 20px 80px;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* Fullscreen button hidden on mobile (no fullscreen API on most mobile browsers) */
+  #fullscreen-btn { display: none; }
+
+  /* Mobile tap navigation — show big tap zones */
+  #mobile-nav {
+    display: flex !important;
+  }
+
+  /* Progress bar thicker on mobile */
+  #progress { height: 4px; }
+
+  /* Slide label smaller */
+  .slide-label { font-size: 9px; top: 10px; right: 12px; }
+
+  /* ── SLIDE 1: PORTADA ── */
+  .s1-stripe {
+    width: 100%;
+    height: 40%;
+    top: auto; bottom: 0;
+    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+  }
+  .s1-content { max-width: 100%; padding-bottom: 16px; }
+  .s1-title { font-size: clamp(52px, 14vw, 80px); }
+  .s1-sub { font-size: 15px; margin-bottom: 20px; }
+  .s1-deco { display: none; }
+  .s1-arrow { bottom: 56px; font-size: 10px; }
+
+  /* ── SLIDE 2: OBJETIVO ── */
+  .objective-card { padding: 28px 20px; }
+  .obj-text { font-size: clamp(18px, 5vw, 26px); }
+  .obj-items { grid-template-columns: 1fr; gap: 12px; }
+
+  /* ── SLIDE 3: QUIZ ── */
+  .activity-title { font-size: clamp(36px, 12vw, 56px); }
+  .poster-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .poster-visual { height: 120px; }
+  .poster-num { font-size: 16px; }
+  .poster-question { font-size: 9px; letter-spacing: 0; }
+  .quiz-instruction { font-size: 11px; }
+
+  /* ── SLIDE 4: CONTEXTO HISTÓRICO ── */
+  .history-layout { grid-template-columns: 1fr; gap: 20px; }
+  .history-big { font-size: clamp(60px, 18vw, 90px); }
+  .history-para { font-size: 14px; }
+  .timeline { gap: 0; overflow-x: auto; padding-bottom: 8px; }
+  .tl-text { font-size: 11px; }
+  .tl-year { font-size: 10px; }
+
+  /* ── SLIDE 5: MOVIMIENTOS ── */
+  .movements-title { font-size: clamp(22px, 6vw, 36px); }
+  .movements-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mov-name { font-size: 24px; }
+  .mov-desc { font-size: 12px; }
+  .mov-lema { font-size: 12px; }
+  .mov-digital { font-size: 11px; }
+  .mov-card { padding: 16px 14px; }
+
+  /* ── SLIDES 6-9: MOVIMIENTOS DEEP DIVE ── */
+  .mov-deepdive {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    width: 100% !important;
+  }
+  /* Image wrapper: full width, fixed height, no overflow */
+  .mov-img-wrap {
+    max-width: 100% !important;
+    width: 100% !important;
+    border-radius: 6px !important;
+  }
+  /* Poster image: landscape crop on mobile */
+  .mov-poster-img {
+    max-height: 200px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+  }
+  /* Fallback CSS posters inside image wrap */
+  .mov-img-wrap > div[style*="height:380px"] {
+    height: 200px !important;
+    min-height: 0 !important;
+  }
+  /* Title font smaller on mobile */
+  .mov-deepdive [style*="font-size:clamp(64px"] {
+    font-size: clamp(44px, 12vw, 64px) !important;
+    margin-bottom: 12px !important;
+  }
+  .mov-deepdive [style*="font-size:clamp(48px"] {
+    font-size: clamp(38px, 11vw, 56px) !important;
+    margin-bottom: 12px !important;
+  }
+  /* Quote smaller */
+  .mov-deepdive [style*="font-size:18px"] {
+    font-size: 14px !important;
+    margin-bottom: 14px !important;
+  }
+  /* Fact bullets: hide icon, smaller text */
+  .mov-deepdive [style*="width:32px;height:32px"] {
+    display: none !important;
+  }
+  .mov-deepdive [style*="font-size:15px;color:rgba(245,240,232,0.75)"] {
+    font-size: 13px !important;
+  }
+
+  /* ── SLIDE 9 (COMPARE): AFICHE VS POST ── */
+  .s9-bg { padding: 56px 16px 80px !important; }
+  .compare-title { font-size: clamp(28px, 8vw, 44px); }
+  .compare-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+  .compare-divider { flex-direction: row; padding: 10px 0; }
+  .vs-circle { width: 44px; height: 44px; font-size: 17px; }
+  .col-afiche, .col-post { padding: 18px 14px; }
+  .col-definition { font-size: 13px; }
+  .cr-label { font-size: 9px; min-width: 70px; }
+  .cr-value { font-size: 12px; }
+  .compare-shared { padding: 12px 14px; }
+  .shared-text { font-size: 13px; }
+
+  /* ── SLIDE 10: REGLAS ── */
+  .rules-title { font-size: clamp(24px, 6vw, 40px); }
+  .rules-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rule-name { font-size: 18px; }
+  .rule-desc { font-size: 12px; }
+  .rule-example { font-size: 11px; }
+  .rule-card { padding: 14px 12px; }
+  .rule-icon { font-size: 22px; margin-bottom: 6px; }
+
+  /* ── SLIDE 11: EL REMAKE ── */
+  .remake-layout {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .remake-big-title { font-size: clamp(40px, 12vw, 64px); }
+  .step-title { font-size: 14px; }
+  .step-desc { font-size: 12px; }
+  .spec-value { font-size: 13px; }
+
+  /* ── SLIDE 12: TUTORIALES ── */
+  .links-title { font-size: clamp(24px, 6vw, 40px); }
+  .links-grid { grid-template-columns: 1fr; gap: 10px; }
+  .link-title { font-size: 13px; }
+  .link-desc { font-size: 11px; display: none; } /* hide desc on mobile to save space */
+  .link-url { font-size: 10px; }
+
+  /* ── SLIDE 13: RÚBRICA ── */
+  .rubric-title { font-size: clamp(28px, 7vw, 44px); }
+  .rubric-header, .rubric-row { grid-template-columns: 2fr 0.6fr 0; }
+  .rubric-row .rr-cell:nth-child(3),
+  .rubric-header .rh-cell:nth-child(3) { display: none; }
+  .rr-cell { font-size: 12px; padding: 10px 10px; }
+  .rh-cell { font-size: 14px; }
+  .rubric-total { padding: 10px 14px; }
+  .total-num { font-size: 40px; }
+
+  /* ── SLIDE 14: RÚBRICA (before cierre) ── */
+
+  /* ── SLIDE 15: CIERRE ── */
+  .cierre-bg-text { font-size: 80px; }
+  .cierre-title { font-size: clamp(48px, 14vw, 80px); }
+  .cierre-sub { font-size: 15px; }
+  .cierre-words { gap: 10px; }
+  .cw-pill { font-size: 13px; padding: 8px 14px; }
+  .cierre-cta { font-size: 11px; flex-wrap: wrap; justify-content: center; text-align: center; gap: 8px; }
+}
+
+/* ── MOBILE NAP ZONES (tap left/right to navigate) ── */
+#mobile-nav {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+#mob-prev, #mob-next {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 22%;
+  pointer-events: all;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#mob-prev { left: 0; }
+#mob-next { right: 0; }
+#mob-prev:active { opacity: 1; background: rgba(255,255,255,0.04); }
+#mob-next:active { opacity: 1; background: rgba(255,255,255,0.04); }
+
+/* Mobile progress indicator dots */
+#mob-dots {
+  display: none;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 5px;
+  z-index: 60;
+}
+@media (max-width: 768px) {
+  #mob-dots { display: flex; }
+}
+.mob-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gray3);
+  transition: background 0.3s, transform 0.3s;
+  flex-shrink: 0;
+}
+.mob-dot.active {
+  background: var(--yellow);
+  transform: scale(1.4);
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="progress"></div>
+  <button id="fullscreen-btn">⛶ PANTALLA COMPLETA</button>
+
+  <!-- Mobile tap zones (invisible left/right areas) -->
+  <div id="mobile-nav">
+    <button id="mob-prev" onclick="changeSlide(-1)" aria-label="Anterior"></button>
+    <button id="mob-next" onclick="changeSlide(1)" aria-label="Siguiente"></button>
+  </div>
+
+  <!-- Mobile progress dots -->
+  <div id="mob-dots"></div>
+
+  <div class="slides-container" id="slides">
+
+    <!-- ═══════════════ SLIDE 1: PORTADA ═══════════════ -->
+    <div class="slide s1-bg">
+      <div class="s1-stripe"></div>
+      <div class="s1-content anim-fade-up">
+        <div class="s1-tag">SENA · Media Técnica · Sesión 2</div>
+        <div class="s1-title">
+          DEL AFICHE<br>
+          <span>IMPRESO</span><br>
+          AL POST<br>DIGITAL
+        </div>
+        <div class="s1-sub">
+          Cómo el diseño gráfico de los últimos 200 años sigue vivo en tu feed de Instagram
+        </div>
+        <div class="s1-meta">COMUNICACIÓN VISUAL · 4 HORAS · GRADO 10°</div>
+      </div>
+      <div class="s1-deco">
+        <div class="s1-year">DISEÑO</div>
+      </div>
+      <div class="s1-arrow">← → NAVEGAR · TECLAS O FLECHAS</div>
+      <div class="slide-label">01 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 2: OBJETIVO ═══════════════ -->
+    <div class="slide s2-bg">
+      <div class="objective-card anim-fade-up">
+        <div class="obj-eyebrow">🎯 OBJETIVO DE LA SESIÓN</div>
+        <div class="obj-text">
+          Identificar los principios del diseño gráfico histórico y aplicarlos en la creación de piezas de comunicación visual para medios digitales.
+        </div>
+        <div class="obj-items">
+          <div class="obj-item">
+            <div class="obj-item-num">01</div>
+            <div class="obj-item-text">Conocer 4 movimientos clave del diseño gráfico y sus características visuales</div>
+          </div>
+          <div class="obj-item">
+            <div class="obj-item-num">02</div>
+            <div class="obj-item-text">Comparar el afiche impreso clásico con el post digital moderno</div>
+          </div>
+          <div class="obj-item">
+            <div class="obj-item-num">03</div>
+            <div class="obj-item-text">Crear un remake digital de un afiche histórico usando Canva</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-label">02 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 3: ACTIVIDAD INICIO ═══════════════ -->
+    <div class="slide s3-bg">
+      <div class="activity-header anim-fade-up">
+        <div class="activity-tag"><span>⚡</span> ACTIVIDAD DE INICIO · 10 MIN</div>
+        <div class="activity-title">¿AFICHE<br>O <em>POST?</em></div>
+      </div>
+      <div class="poster-grid anim-fade-up">
+
+        <!-- CARD 1: Art Nouveau afiche real -->
+        <div class="poster-card" onclick="revealCard(this)">
+          <div class="poster-visual">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Alphonse_Mucha_-_1896_-_Zodiac.jpg/300px-Alphonse_Mucha_-_1896_-_Zodiac.jpg"
+                 alt="Afiche Art Nouveau 1896"
+                 onerror="this.parentElement.innerHTML='<div class=\'mock-art-nouveau\'><div class=\'art-nouveau-top\'>PRINTEMPS</div><div class=\'art-nouveau-mid\'>Élégance</div><div class=\'art-nouveau-frame\'></div><div class=\'art-nouveau-bot\'>PARIS · 1896</div></div>'">
+          </div>
+          <div class="poster-bottom">
+            <span class="poster-num">01</span>
+            <span class="poster-question">¿Afiche o Post? → clic</span>
+          </div>
+          <div class="poster-reveal">
+            <div class="reveal-badge afiche">🖼️ AFICHE IMPRESO</div>
+            <div class="reveal-text">Art Nouveau por Alphonse Mucha. Ornamentos florales, tipografía decorativa y composición simétrica. Diseñado para pegarse en paredes de París.</div>
+            <div class="reveal-year">AÑO: 1896 · PARÍS</div>
+          </div>
+        </div>
+
+        <!-- CARD 2: Instagram post mockup CSS -->
+        <div class="poster-card" onclick="revealCard(this)">
+          <div class="poster-visual">
+            <div class="mock-instagram">
+              <div class="ig-username">@marcadigital.co</div>
+              <div class="ig-title">NUEVA<br>COLECCIÓN<br>2026</div>
+              <div class="ig-cta">VER AHORA</div>
+              <div class="ig-hashtag">#diseño #moda #lifestyle</div>
+            </div>
+          </div>
+          <div class="poster-bottom">
+            <span class="poster-num">02</span>
+            <span class="poster-question">¿Afiche o Post? → clic</span>
+          </div>
+          <div class="poster-reveal">
+            <div class="reveal-badge post">📱 POST DIGITAL</div>
+            <div class="reveal-text">Post de Instagram diseñado para feed. Fondo con gradiente, CTA ("VER AHORA"), hashtags y @handle. Misma jerarquía visual que el afiche de 1896, distinto soporte.</div>
+            <div class="reveal-year">AÑO: 2026 · INSTAGRAM</div>
+          </div>
+        </div>
+
+        <!-- CARD 3: Bauhaus poster 1923 real image -->
+        <div class="poster-card" onclick="revealCard(this)">
+          <div class="poster-visual">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Joost_Schmidt_Poster_Bauhaus_Exhibition_1923.jpg/300px-Joost_Schmidt_Poster_Bauhaus_Exhibition_1923.jpg"
+                 alt="Bauhaus 1923"
+                 onerror="this.parentElement.innerHTML='<div class=\'mock-bauhaus\'><div class=\'bauhaus-left-strip\'></div><div class=\'bauhaus-right\'><div class=\'bauhaus-title-css\'>BAUS<br>HAUS</div><div class=\'bauhaus-year-css\'>1923</div></div><div class=\'bauhaus-bottom-bar\'></div></div>'">
+          </div>
+          <div class="poster-bottom">
+            <span class="poster-num">03</span>
+            <span class="poster-question">¿Afiche o Post? → clic</span>
+          </div>
+          <div class="poster-reveal">
+            <div class="reveal-badge afiche">🖼️ AFICHE IMPRESO</div>
+            <div class="reveal-text">Afiche de Joost Schmidt para la Exposición Bauhaus de 1923. Formas geométricas puras, tipografía bold, colores primarios. La base de todo el diseño moderno.</div>
+            <div class="reveal-year">AÑO: 1923 · WEIMAR</div>
+          </div>
+        </div>
+
+        <!-- CARD 4: Instagram Story mockup CSS -->
+        <div class="poster-card" onclick="revealCard(this)">
+          <div class="poster-visual">
+            <div class="mock-story">
+              <div class="story-top">
+                <div class="story-avatar"></div>
+                <div class="story-handle">@streetwear.col</div>
+              </div>
+              <div>
+                <div class="story-main">DROP<br>HOY</div>
+                <div class="story-sub">Solo por 24 horas ⏰</div>
+              </div>
+              <div class="story-bar"></div>
+            </div>
+          </div>
+          <div class="poster-bottom">
+            <span class="poster-num">04</span>
+            <span class="poster-question">¿Afiche o Post? → clic</span>
+          </div>
+          <div class="poster-reveal">
+            <div class="reveal-badge post">📱 POST DIGITAL</div>
+            <div class="reveal-text">Story de Instagram con urgencia ("solo 24h"), handle, barra de progreso y tipografía Bebas Neue. Comparte ADN Bauhaus pero vive en el formato vertical 1080×1920 px.</div>
+            <div class="reveal-year">AÑO: 2025 · INSTAGRAM STORIES</div>
+          </div>
+        </div>
+
+        <!-- CARD 5: Swiss design poster WPA real image -->
+        <div class="poster-card" onclick="revealCard(this)">
+          <div class="poster-visual">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Work_Pays_America_WPA_poster_1936.jpg/300px-Work_Pays_America_WPA_poster_1936.jpg"
+                 alt="WPA poster 1936"
+                 onerror="this.parentElement.innerHTML='<div class=\'mock-swiss\'><div class=\'swiss-red\'></div><div class=\'swiss-body\'><div class=\'swiss-headline\'>EXPO<br>ZURICH</div><div class=\'swiss-sub\'>14 März – 12 April<br>Kunsthaus Zürich</div></div><div class=\'swiss-footer\'><span>1958</span><span>MÜLLER-BROCKMANN</span></div></div>'">
+          </div>
+          <div class="poster-bottom">
+            <span class="poster-num">05</span>
+            <span class="poster-question">¿Afiche o Post? → clic</span>
+          </div>
+          <div class="poster-reveal">
+            <div class="reveal-badge afiche">🖼️ AFICHE IMPRESO</div>
+            <div class="reveal-text">Afiche WPA (Works Progress Administration) 1936 — gobierno de EE.UU. Diseño plano, colores limitados, mensaje directo. Los mismos principios que usa el diseño de apps hoy.</div>
+            <div class="reveal-year">AÑO: 1936 · EE.UU. (DOMINIO PÚBLICO)</div>
+          </div>
+        </div>
+
+        <!-- CARD 6: TikTok/Reels mockup CSS -->
+        <div class="poster-card" onclick="revealCard(this)">
+          <div class="poster-visual">
+            <div class="mock-reels">
+              <div class="reels-tag">● EN VIVO · REELS</div>
+              <div class="reels-title">¿SABÍAS<br>QUE EL<br>DISEÑO<br>TE CONTROLA?</div>
+              <div class="reels-stats">
+                <span>❤️ 48.2K</span>
+                <span>💬 1.3K</span>
+                <span class="reels-dot">● TENDENCIA</span>
+              </div>
+            </div>
+          </div>
+          <div class="poster-bottom">
+            <span class="poster-num">06</span>
+            <span class="poster-question">¿Afiche o Post? → clic</span>
+          </div>
+          <div class="poster-reveal">
+            <div class="reveal-badge post">📱 POST DIGITAL</div>
+            <div class="reveal-text">Reel de TikTok/Instagram. Tipografía grande, pregunta como hook, métricas de engagement visibles. Es Pop Art digital: colores contrastados y repetición viral.</div>
+            <div class="reveal-year">AÑO: 2025 · TIKTOK / REELS</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="quiz-instruction anim-fade-up">
+        ▸ HAZ CLIC EN CADA IMAGEN PARA REVELAR SI ES AFICHE O POST DIGITAL
+        <div class="timer-badge">⏱ 10 MINUTOS</div>
+      </div>
+      <div class="slide-label">03 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 4: CONTEXTO HISTÓRICO ═══════════════ -->
+    <div class="slide s4-bg">
+      <div class="history-layout">
+        <div class="history-left anim-fade-up">
+          <div class="history-big">200<br>AÑOS</div>
+          <div class="history-sub">de diseño gráfico<br>que no han muerto</div>
+        </div>
+        <div class="history-right anim-fade-up">
+          <div class="history-title">EL DISEÑO NACIÓ PARA VENDER IDEAS</div>
+          <div class="history-para">
+            Con la Revolución Industrial (s. XIX), las ciudades se llenaron de fábricas, productos y <strong>competencia</strong>. Alguien tenía que captar la atención del público. Así nació el diseño gráfico moderno: como herramienta de comunicación visual.
+          </div>
+          <div class="history-para">
+            Las reglas que inventaron entonces —<strong>jerarquía visual, contraste, tipografía poderosa</strong>— son exactamente las mismas que usas cuando haces un post para Instagram. El medio cambió. <strong>El lenguaje, no.</strong>
+          </div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-year">1880s</div>
+              <div class="tl-text">Primeros<br>carteles litog.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-year">1919</div>
+              <div class="tl-text">Fundación<br>Bauhaus</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-year">1950s</div>
+              <div class="tl-text">Diseño<br>Suizo</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-year">1984</div>
+              <div class="tl-text">Mac &amp;<br>diseño digital</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-year">2010</div>
+              <div class="tl-text">Era de las<br>redes sociales</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-label">04 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 5: MOVIMIENTOS OVERVIEW ═══════════════ -->
+    <div class="slide s5-bg">
+      <div class="movements-header anim-fade-up">
+        <div class="movements-title">4 MOVIMIENTOS QUE <span>TODAVÍA</span> DISEÑAN TU PANTALLA</div>
+      </div>
+      <div class="movements-grid anim-fade-up">
+        <div class="mov-card bauhaus">
+          <div class="mov-era">1919 · Alemania</div>
+          <div class="mov-name">BAUHAUS</div>
+          <div class="mov-desc">Unió arte, artesanía y tecnología. Todo debe ser funcional y bello al mismo tiempo.</div>
+          <div class="mov-lema">"La forma sigue a la función"</div>
+          <div class="mov-digital"><strong>Hoy:</strong> Logos de Nike, Apple, todo el diseño de interfaces minimalistas</div>
+        </div>
+        <div class="mov-card artdeco">
+          <div class="mov-era">1910–1940 · Francia</div>
+          <div class="mov-name">ART DECO</div>
+          <div class="mov-desc">Lujo, simetría perfecta, patrones geométricos y ornamentación controlada.</div>
+          <div class="mov-lema">"El ornamento es poder"</div>
+          <div class="mov-digital"><strong>Hoy:</strong> Marcas de lujo, The Great Gatsby aesthetic en TikTok</div>
+        </div>
+        <div class="mov-card suizo">
+          <div class="mov-era">1950s · Suiza</div>
+          <div class="mov-name">DISEÑO SUIZO</div>
+          <div class="mov-desc">Grilla, tipografía limpia, mucho espacio en blanco. La base del diseño web moderno.</div>
+          <div class="mov-lema">"La claridad es respeto"</div>
+          <div class="mov-digital"><strong>Hoy:</strong> Todo Google, todo Apple, toda la UI/UX del siglo XXI</div>
+        </div>
+        <div class="mov-card popart">
+          <div class="mov-era">1960s · USA/UK</div>
+          <div class="mov-name">POP ART</div>
+          <div class="mov-desc">Colores explosivos, referencias populares, repetición. Warhol convirtió latas en arte.</div>
+          <div class="mov-lema">"Todo es diseño, todo vende"</div>
+          <div class="mov-digital"><strong>Hoy:</strong> Memes, feeds coloridos de Instagram, streetwear de marcas como Supreme</div>
+        </div>
+      </div>
+      <div class="slide-label">05 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 6: BAUHAUS ═══════════════ -->
+    <div class="slide" style="background:#0D0500;">
+      <div class="mov-deepdive" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;width:100%;align-items:center;">
+
+        <!-- LEFT: info -->
+        <div class="anim-fade-up">
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:4px;color:#FF6B00;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+            <span style="display:inline-block;width:32px;height:2px;background:#FF6B00;"></span>01 · ALEMANIA · 1919–1933
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,9vw,110px);line-height:0.85;letter-spacing:3px;color:var(--white);margin-bottom:20px;">
+            BAUS<span style="color:#FF6B00">HAUS</span>
+          </div>
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:18px;color:rgba(245,240,232,0.85);border-left:3px solid #FF6B00;padding-left:16px;margin-bottom:24px;line-height:1.5;">
+            "La forma sigue a la función"<br><small style="font-size:13px;opacity:0.6">— Walter Gropius, fundador</small>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,107,0,0.15);border:1px solid #FF6B00;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">▲</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">Formas puras: círculo, triángulo, cuadrado.</strong> Son la base de todos los íconos de apps modernas.</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,107,0,0.15);border:1px solid #FF6B00;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">🎨</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">Rojo = acción, azul = profundidad, amarillo = idea.</strong> Inventaron la psicología del color que usamos hoy.</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,107,0,0.15);border:1px solid #FF6B00;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">📱</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">Google, Gmail, WhatsApp, Android:</strong> todos usan composición Bauhaus. Abre cualquier app y lo verás.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: real image -->
+        <div class="anim-fade-up" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div style="class="mov-img-wrap" style="border:3px solid #FF6B00;border-radius:4px;overflow:hidden;background:#1A0A00;">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Joost_Schmidt_Poster_Bauhaus_Exhibition_1923.jpg/400px-Joost_Schmidt_Poster_Bauhaus_Exhibition_1923.jpg"
+              alt="Bauhaus Exhibition Poster 1923 — Joost Schmidt"
+              class="mov-poster-img" style="width:100%;display:block;max-height:380px;object-fit:cover;object-position:top;"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+            >
+            <div style="display:none;background:#1A0A00;height:380px;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;width:160px;height:160px;">
+                <div style="background:#E63946;border-radius:2px;"></div>
+                <div style="background:#FFD700;border-radius:2px;"></div>
+                <div style="background:#1D3557;border-radius:2px;"></div>
+                <div style="background:#F5F0E8;border-radius:2px;border:1px solid #333;"></div>
+              </div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;color:#FF6B00;">BAUHAUS 1923</div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:#FF6B00;text-transform:uppercase;">Joost Schmidt · Afiche Exposición Bauhaus</div>
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(245,240,232,0.3);margin-top:2px;">Weimar, Alemania · 1923 · Dominio público</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="slide-label">06 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 7: ART DECO ═══════════════ -->
+    <div class="slide" style="background:#08070F;">
+      <div class="mov-deepdive" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;width:100%;align-items:center;">
+
+        <!-- LEFT: real image -->
+        <div class="anim-fade-up" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div style="class="mov-img-wrap" style="border:3px solid #C9A84C;border-radius:4px;overflow:hidden;background:#0A0A18;">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Cassandre_normandie.jpg/400px-Cassandre_normandie.jpg"
+              alt="Normandie — A.M. Cassandre 1935"
+              class="mov-poster-img" style="width:100%;display:block;max-height:380px;object-fit:cover;object-position:center;"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+            >
+            <div style="display:none;background:#0A0A18;height:380px;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:20px;border:1px solid #C9A84C;">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:12px;color:#C9A84C;text-align:center;line-height:1;">ART<br>DECO</div>
+              <div style="width:80%;height:2px;background:linear-gradient(90deg,transparent,#C9A84C,transparent);margin:12px 0;"></div>
+              <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;color:rgba(201,168,76,0.5);">CASSANDRE · 1935</div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:#C9A84C;text-transform:uppercase;">A.M. Cassandre · Afiche SS Normandie</div>
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(245,240,232,0.3);margin-top:2px;">Francia · 1935 · Dominio público</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: info -->
+        <div class="anim-fade-up">
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:4px;color:#C9A84C;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+            <span style="display:inline-block;width:32px;height:2px;background:#C9A84C;"></span>02 · FRANCIA · 1910–1940
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,9vw,110px);line-height:0.85;letter-spacing:3px;color:var(--white);margin-bottom:20px;">
+            ART<br><span style="color:#C9A84C">DECO</span>
+          </div>
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:18px;color:rgba(245,240,232,0.85);border-left:3px solid #C9A84C;padding-left:16px;margin-bottom:24px;line-height:1.5;">
+            "El ornamento es poder"
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(201,168,76,0.1);border:1px solid #C9A84C;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">💎</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">Simetría perfecta y líneas que irradian desde el centro.</strong> Todo comunica elegancia y poder a la vez.</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(201,168,76,0.1);border:1px solid #C9A84C;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">👑</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">Chanel, Versace, Ralph Lauren, Rolex</strong> son Art Deco puro. El lenguaje visual del lujo no ha cambiado.</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(201,168,76,0.1);border:1px solid #C9A84C;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">📲</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">El aesthetic "old money" de TikTok e Instagram</strong> es Art Deco renacido en formato 9:16.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="slide-label">07 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 8: DISEÑO SUIZO ═══════════════ -->
+    <div class="slide" style="background:#001A0A;">
+      <div class="mov-deepdive" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;width:100%;align-items:center;">
+
+        <!-- LEFT: info -->
+        <div class="anim-fade-up">
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:4px;color:#00FF94;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+            <span style="display:inline-block;width:32px;height:2px;background:#00FF94;"></span>03 · SUIZA · 1950s
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,7vw,90px);line-height:0.85;letter-spacing:3px;color:var(--white);margin-bottom:20px;">
+            DISEÑO<br><span style="color:#00FF94">SUIZO</span>
+          </div>
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:18px;color:rgba(245,240,232,0.85);border-left:3px solid #00FF94;padding-left:16px;margin-bottom:24px;line-height:1.5;">
+            "La claridad es una forma de respeto hacia el lector"<br><small style="font-size:13px;opacity:0.6">— Josef Müller-Brockmann</small>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(0,255,148,0.1);border:1px solid #00FF94;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">▦</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">La grilla de 12 columnas</strong> que inventaron para afiches es exactamente la que usa Bootstrap y todo el diseño web moderno.</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(0,255,148,0.1);border:1px solid #00FF94;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">🔤</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">Helvetica, la fuente más usada del mundo,</strong> nació aquí. La usan NASA, American Apparel, Metro de NY.</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(0,255,148,0.1);border:1px solid #00FF94;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">🍎</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">Apple, Google, Microsoft, el diseño de toda tu vida</strong> sigue los principios del diseño suizo: simplicidad, grilla, espacio negativo.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: real image -->
+        <div class="anim-fade-up" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div style="class="mov-img-wrap" style="border:3px solid #00FF94;border-radius:4px;overflow:hidden;background:#F5F0E8;">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Work_Pays_America_WPA_poster_1936.jpg/400px-Work_Pays_America_WPA_poster_1936.jpg"
+              alt="WPA Poster — Diseño funcional 1936"
+              class="mov-poster-img" style="width:100%;display:block;max-height:380px;object-fit:cover;object-position:top;"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+            >
+            <!-- CSS Swiss Design poster fallback -->
+            <div style="display:none;background:#F5F0E8;height:380px;flex-direction:column;justify-content:space-between;padding:0;">
+              <div style="height:10px;background:#E63946;"></div>
+              <div style="padding:24px 28px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:56px;color:#0A0A0A;letter-spacing:3px;line-height:0.9;margin-bottom:16px;">MUSICA<br>VIVA</div>
+                <div style="width:100%;height:2px;background:#0A0A0A;margin-bottom:14px;"></div>
+                <div style="font-family:'Space Mono',monospace;font-size:10px;color:#333;line-height:1.8;column-count:2;column-gap:12px;">Tonhalle Zürich<br>20 Uhr<br>Eintritt frei<br>1959</div>
+              </div>
+              <div style="background:#0A0A0A;padding:8px 20px;display:flex;justify-content:space-between;">
+                <span style="font-family:'Space Mono',monospace;font-size:9px;color:rgba(245,240,232,0.4);letter-spacing:2px;">1959</span>
+                <span style="font-family:'Space Mono',monospace;font-size:9px;color:rgba(245,240,232,0.4);letter-spacing:2px;">MÜLLER-BROCKMANN</span>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:#00FF94;text-transform:uppercase;">Diseño funcional WPA · Estilo suizo</div>
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(245,240,232,0.3);margin-top:2px;">EE.UU. · 1936 · Dominio público</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="slide-label">08 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 9: POP ART ═══════════════ -->
+    <div class="slide" style="background:#0D0010;">
+      <div class="mov-deepdive" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;width:100%;align-items:center;">
+
+        <!-- LEFT: real image -->
+        <div class="anim-fade-up" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div style="class="mov-img-wrap" style="border:3px solid #FF2D55;border-radius:4px;overflow:hidden;background:#0D0010;">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Vote_McGovern_Poster_1972_Shahn.jpg/400px-Vote_McGovern_Poster_1972_Shahn.jpg"
+              alt="Afiche Pop Art años 70"
+              class="mov-poster-img" style="width:100%;display:block;max-height:380px;object-fit:cover;object-position:top;"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+            >
+            <!-- CSS Pop Art fallback — Warhol style grid -->
+            <div style="display:none;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:380px;">
+              <div style="background:#FF2D55;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:white;">POP<br>ART</div>
+              <div style="background:#FFE600;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:black;">POP<br>ART</div>
+              <div style="background:#00E5FF;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:black;">POP<br>ART</div>
+              <div style="background:#B054FF;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:white;">POP<br>ART</div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:#FF2D55;text-transform:uppercase;">Ben Shahn · Afiche político Pop Art</div>
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(245,240,232,0.3);margin-top:2px;">EE.UU. · 1972 · Dominio público</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: info -->
+        <div class="anim-fade-up">
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:4px;color:#FF2D55;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+            <span style="display:inline-block;width:32px;height:2px;background:#FF2D55;"></span>04 · USA/UK · 1960s
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,9vw,110px);line-height:0.85;letter-spacing:3px;color:var(--white);margin-bottom:20px;">
+            POP<br><span style="color:#FF2D55">ART</span>
+          </div>
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:18px;color:rgba(245,240,232,0.85);border-left:3px solid #FF2D55;padding-left:16px;margin-bottom:24px;line-height:1.5;">
+            "Todo el mundo tendrá 15 minutos de fama"<br><small style="font-size:13px;opacity:0.6">— Andy Warhol. Lo llamamos TikTok.</small>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,45,85,0.1);border:1px solid #FF2D55;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">🎨</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">Colores al máximo, repetición de imágenes.</strong> Warhol imprimió 32 veces la misma lata de sopa y la llamó arte.</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,45,85,0.1);border:1px solid #FF2D55;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">🔁</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">El meme es Pop Art digital.</strong> SUPREME, BAPE, los stickers de WhatsApp: todos son hijos directos de Warhol.</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,45,85,0.1);border:1px solid #FF2D55;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;">📱</div>
+              <div style="font-size:15px;color:rgba(245,240,232,0.75);line-height:1.5;"><strong style="color:var(--white)">Bad Bunny, Karol G, Tyler The Creator:</strong> paletas explosivas y contrastes imposibles. Pop Art vivo en cada post.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="slide-label">09 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 9: AFICHE VS POST (COMPARACIÓN ÉPICA) ═══════════════ -->
+    <div class="slide s9-bg" style="padding: 36px 48px;">
+      <div class="compare-header anim-fade-up">
+        <div class="compare-title">AFICHE <span>VS</span> POST DIGITAL</div>
+      </div>
+      <div style="max-width:1100px;width:100%;" class="anim-fade-up">
+        <div class="compare-grid">
+          <div class="compare-col col-afiche">
+            <div class="col-header">
+              <div class="col-icon">🖼️</div>
+              <div class="col-name">EL AFICHE</div>
+            </div>
+            <div class="col-definition">Pieza impresa de comunicación visual diseñada para transmitir un mensaje en un espacio físico (pared, vitrina, calle).</div>
+            <div class="compare-rows">
+              <div class="compare-row">
+                <div class="cr-label">SOPORTE</div>
+                <div class="cr-value"><span class="highlight">Papel, cartón, vinilo.</span> Se toca, se pega, existe físicamente en el mundo.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">TAMAÑO</div>
+                <div class="cr-value">A3, A2, A1 o mayor. Diseñado para verse <span class="highlight">de lejos</span>, en movimiento.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">PÚBLICO</div>
+                <div class="cr-value">Transeúntes, <span class="highlight">audiencia pasiva</span>. La persona no lo buscó: lo encontró.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">DURACIÓN</div>
+                <div class="cr-value"><span class="highlight">Días, semanas, meses.</span> Una vez impreso, no se modifica.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">INTERACCIÓN</div>
+                <div class="cr-value">Ninguna. Es <span class="highlight">comunicación unidireccional</span>: la marca habla, el público escucha.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">TIPOGRAFÍA</div>
+                <div class="cr-value"><span class="highlight">Títulos masivos</span> (legibles a metros), cuerpo pequeño. Pocos caracteres.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">DISTRIBUCIÓN</div>
+                <div class="cr-value">Pegar en muros, <span class="highlight">alcance geográfico limitado.</span> Cuesta dinero reproducirlo.</div>
+              </div>
+            </div>
+          </div>
+          <div class="compare-divider">
+            <div class="vs-circle">VS</div>
+          </div>
+          <div class="compare-col col-post">
+            <div class="col-header">
+              <div class="col-icon">📱</div>
+              <div class="col-name">EL POST DIGITAL</div>
+            </div>
+            <div class="col-definition">Pieza de comunicación visual diseñada para pantallas y redes sociales. Vive en un feed, compite con miles de imágenes por segundo de atención.</div>
+            <div class="compare-rows">
+              <div class="compare-row">
+                <div class="cr-label">SOPORTE</div>
+                <div class="cr-value"><span class="highlight">Pantalla, píxeles.</span> No se toca, pero se siente. Existe en millones de dispositivos a la vez.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">TAMAÑO</div>
+                <div class="cr-value">1080×1080 px (cuadrado), 1080×1920 (Stories). Diseñado para <span class="highlight">pulgar y scroll.</span></div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">PÚBLICO</div>
+                <div class="cr-value">Segmentado, <span class="highlight">audiencia activa</span> que elige seguir. Algoritmos amplifican el alcance.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">DURACIÓN</div>
+                <div class="cr-value"><span class="highlight">Eterno en teoría, irrelevante en 48h.</span> El contenido fresco gana siempre.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">INTERACCIÓN</div>
+                <div class="cr-value">Likes, comentarios, compartir, guardar. <span class="highlight">Comunicación bidireccional</span> en tiempo real.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">TIPOGRAFÍA</div>
+                <div class="cr-value">Legible en <span class="highlight">pantalla de 6"</span>. Menos texto, más impacto visual. CTA obligatorio.</div>
+              </div>
+              <div class="compare-row">
+                <div class="cr-label">DISTRIBUCIÓN</div>
+                <div class="cr-value"><span class="highlight">Alcance global instantáneo</span> y gratuito. Un post puede llegar a millones en horas.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-shared">
+          <div class="shared-icon">🎯</div>
+          <div class="shared-text"><strong>LO QUE NO CAMBIÓ EN 200 AÑOS:</strong> Jerarquía visual · Contraste texto/fondo · Espacio negativo intencional · Tipografía poderosa · Color con propósito · Composición que guía el ojo.</div>
+        </div>
+      </div>
+      <div class="slide-label">10 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 10: REGLAS QUE NO CAMBIAN ═══════════════ -->
+    <div class="slide s10-bg">
+      <div class="rules-header anim-fade-up">
+        <div class="rules-title">LAS REGLAS QUE <span>SOBREVIVIERON</span> INTERNET</div>
+      </div>
+      <div class="rules-grid anim-fade-up">
+        <div class="rule-card">
+          <div class="rule-num">01</div>
+          <div class="rule-icon">👑</div>
+          <div class="rule-name">JERARQUÍA VISUAL</div>
+          <div class="rule-desc">Lo más importante debe verse primero. Tamaño, color y posición crean orden de lectura.</div>
+          <div class="rule-example">Afiche 1920: título enorme, texto pequeño.<br>Post 2024: hook gigante, caption en pie.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">02</div>
+          <div class="rule-icon">⚫⚪</div>
+          <div class="rule-name">CONTRASTE</div>
+          <div class="rule-desc">Negro sobre blanco. Claro sobre oscuro. Sin contraste, nada se lee.</div>
+          <div class="rule-example">WCAG exige 4.5:1 de contraste mínimo. El ojo humano lo exige desde las cavernas.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">03</div>
+          <div class="rule-icon">🌫️</div>
+          <div class="rule-name">ESPACIO NEGATIVO</div>
+          <div class="rule-desc">El vacío no es un error: es un elemento de diseño. Los grandes diseñadores dejan "respirar" la pieza.</div>
+          <div class="rule-example">Apple. Google. Amazon. Todos usan espacio negativo masivo en sus diseños.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">04</div>
+          <div class="rule-icon">🔤</div>
+          <div class="rule-name">TIPOGRAFÍA PODEROSA</div>
+          <div class="rule-desc">Una fuente bien elegida comunica personalidad antes de que se lea una sola palabra.</div>
+          <div class="rule-example">Bebas Neue = energía urbana. Garamond = elegancia clásica. Comic Sans = error.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">05</div>
+          <div class="rule-icon">🎨</div>
+          <div class="rule-name">COLOR CON PROPÓSITO</div>
+          <div class="rule-desc">Cada color comunica. No los elijas por gusto: elige por intención y coherencia.</div>
+          <div class="rule-example">El rojo de Coca-Cola y YouTube fue calculado para activar urgencia y apetito.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">06</div>
+          <div class="rule-icon">👁️</div>
+          <div class="rule-name">FLUJO VISUAL</div>
+          <div class="rule-desc">Los elementos guían el ojo en un recorrido intencional. El cerebro sigue líneas y diagonales.</div>
+          <div class="rule-example">Patrón Z (web), patrón F (noticias), patrón O (storytelling visual en Instagram).</div>
+        </div>
+      </div>
+      <div class="slide-label">11 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 11: ACTIVIDAD PRÁCTICA EL REMAKE ═══════════════ -->
+    <div class="slide s11-bg">
+      <div class="remake-layout">
+        <div class="remake-title-area anim-fade-up" style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+          <div>
+            <div class="remake-big-title">EL <span>REMAKE</span><br>DIGITAL</div>
+            <div class="remake-sub">Actividad práctica en parejas · 50 minutos</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="pair-badge">👥 EN PAREJAS</div>
+            <div class="pair-badge" style="color:#FFE600;border-color:rgba(255,230,0,0.3);background:rgba(255,230,0,0.08);">⏱️ 50 MINUTOS</div>
+            <div class="pair-badge" style="color:#00FF94;border-color:rgba(0,255,148,0.3);background:rgba(0,255,148,0.08);">🌐 NECESITAN INTERNET</div>
+          </div>
+        </div>
+        <div class="anim-fade-up">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--cyan);margin-bottom:14px;">PASOS A SEGUIR</div>
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">ELEGIR EL AFICHE ORIGINAL</div>
+                <div class="step-desc">Van al banco de imágenes del profe o buscan en Google: "vintage poster 1940s 1950s". Eligen uno que les llame la atención.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">ANALIZAR ANTES DE CREAR</div>
+                <div class="step-desc">5 min: ¿Qué movimiento es? ¿Qué colores usa? ¿Cuál es la jerarquía visual? ¿Qué tipografía tiene?</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">REMAKE EN CANVA</div>
+                <div class="step-desc">Recrean el afiche pero en versión digital 2026. Mismo concepto, estética actual. Formato Instagram Stories (1080×1920 px).</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">PRESENTAR EL ANTES/DESPUÉS</div>
+                <div class="step-desc">En 30 segundos cada pareja explica: ¿qué mantuvieron del original? ¿qué actualizaron y por qué?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="remake-specs anim-fade-up">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--cyan);margin-bottom:4px;">ESPECIFICACIONES</div>
+          <div class="spec-card">
+            <div class="spec-icon">📐</div>
+            <div>
+              <div class="spec-label">FORMATO</div>
+              <div class="spec-value"><span>1080 × 1920 px</span> (Stories)</div>
+            </div>
+          </div>
+          <div class="spec-card">
+            <div class="spec-icon">🛠️</div>
+            <div>
+              <div class="spec-label">HERRAMIENTA</div>
+              <div class="spec-value"><span>Canva</span> (gratis, web)</div>
+            </div>
+          </div>
+          <div class="spec-card">
+            <div class="spec-icon">📦</div>
+            <div>
+              <div class="spec-label">ENTREGA</div>
+              <div class="spec-value"><span>PNG descargado</span> + original</div>
+            </div>
+          </div>
+          <div class="spec-card">
+            <div class="spec-icon">🎯</div>
+            <div>
+              <div class="spec-label">CLAVE DEL RETO</div>
+              <div class="spec-value">Mismo concepto, <span>estética 2026</span></div>
+            </div>
+          </div>
+          <div style="background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.2);border-radius:6px;padding:14px 16px;font-size:14px;color:rgba(245,240,232,0.75);line-height:1.5;">
+            💡 <strong style="color:var(--cyan)">TIP:</strong> Busca en Canva "vintage poster" en plantillas. Úsala como punto de partida y cámbiala completamente.
+          </div>
+        </div>
+      </div>
+      <div class="slide-label">12 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 12: LINKS Y TUTORIALES ═══════════════ -->
+    <div class="slide s12-bg">
+      <div class="links-header anim-fade-up">
+        <div class="links-title">🎬 VIDEOS <span>TUTORIALES</span> QUE NECESITAN</div>
+      </div>
+      <div class="links-grid anim-fade-up">
+        <a class="link-card" href="https://www.youtube.com/results?search_query=tutorial+canva+principiantes+español+2024+desde+cero" target="_blank">
+          <div class="link-platform"><span class="yt-badge">YOUTUBE</span><span class="link-lang">🇪🇸 ESPAÑOL</span></div>
+          <div class="link-title">Tutorial Canva desde cero — Para principiantes 2024</div>
+          <div class="link-desc">Busca este tutorial en YouTube antes de empezar el remake. Aprende a navegar Canva, usar plantillas y exportar tu diseño en PNG.</div>
+          <div class="link-url">🔍 Buscar: "tutorial canva principiantes español 2024"</div>
+          <div class="link-use-badge">📌 VER ANTES DE EMPEZAR</div>
+        </a>
+        <a class="link-card" href="https://www.youtube.com/results?search_query=canva+stories+instagram+formato+vertical+tutorial+español" target="_blank">
+          <div class="link-platform"><span class="yt-badge">YOUTUBE</span><span class="link-lang">🇪🇸 ESPAÑOL</span></div>
+          <div class="link-title">Canva — Diseño para Stories (1080×1920 px) paso a paso</div>
+          <div class="link-desc">Cómo crear el formato vertical de Instagram Stories en Canva. Ajustar fondo, texto y elementos para el formato 1080×1920 px del remake.</div>
+          <div class="link-url">🔍 Buscar: "canva stories instagram formato vertical tutorial"</div>
+          <div class="link-use-badge">📌 FORMATO DEL REMAKE</div>
+        </a>
+        <a class="link-card" href="https://www.youtube.com/results?search_query=historia+diseño+grafico+movimientos+bauhaus+art+deco+suizo+español" target="_blank">
+          <div class="link-platform"><span class="yt-badge">YOUTUBE</span><span class="link-lang">🇪🇸 ESPAÑOL</span></div>
+          <div class="link-title">Historia del Diseño Gráfico — Bauhaus, Art Deco, Diseño Suizo</div>
+          <div class="link-desc">Resumen visual de los 4 movimientos de diseño del siglo XX con ejemplos. Ideal para identificar el estilo del afiche que van a hacer el remake.</div>
+          <div class="link-url">🔍 Buscar: "historia diseño gráfico movimientos Bauhaus español"</div>
+          <div class="link-use-badge">🎓 CONTEXTO HISTÓRICO</div>
+        </a>
+        <a class="link-card" href="https://www.youtube.com/results?search_query=tipografia+canva+como+combinar+fuentes+diseño+grafico+español" target="_blank">
+          <div class="link-platform"><span class="yt-badge">YOUTUBE</span><span class="link-lang">🇪🇸 ESPAÑOL</span></div>
+          <div class="link-title">Tipografía en Canva — Cómo combinar fuentes que comunican</div>
+          <div class="link-desc">Jerarquía tipográfica y cómo elegir y combinar fuentes en Canva según el estilo del diseño. Fundamental para que el remake tenga coherencia visual.</div>
+          <div class="link-url">🔍 Buscar: "tipografía canva combinar fuentes diseño gráfico"</div>
+          <div class="link-use-badge">🔤 TIPOGRAFÍA PRÁCTICA</div>
+        </a>
+        <a class="link-card" href="https://www.canva.com/templates/?query=vintage+poster" target="_blank">
+          <div class="link-platform"><span class="canva-badge">CANVA</span><span class="link-lang">🌐 WEB</span></div>
+          <div class="link-title">Plantillas Vintage de Canva — Banco de afiches históricos</div>
+          <div class="link-desc">Entra directamente a las plantillas vintage de Canva. Son el punto de partida para el remake. Analiza primero, luego modifica todo para el contexto digital 2026.</div>
+          <div class="link-url">canva.com/templates/?query=vintage+poster</div>
+          <div class="link-use-badge">🛠️ RECURSO DIRECTO · GRATIS</div>
+        </a>
+        <a class="link-card" href="https://www.youtube.com/results?search_query=como+hacer+afiche+digital+canva+jerarquia+visual+composicion" target="_blank">
+          <div class="link-platform"><span class="yt-badge">YOUTUBE</span><span class="link-lang">🇪🇸 ESPAÑOL</span></div>
+          <div class="link-title">Composición visual en Canva — Jerarquía y espacio negativo</div>
+          <div class="link-desc">Cómo aplicar jerarquía visual, contraste y espacio negativo al diseñar en Canva. Las mismas reglas del afiche clásico aplicadas al post digital.</div>
+          <div class="link-url">🔍 Buscar: "composición visual canva jerarquía afiche digital"</div>
+          <div class="link-use-badge">🎨 COMPOSICIÓN · CLAVE</div>
+        </a>
+      </div>
+      <div class="slide-label">13 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 13: RÚBRICA ═══════════════ -->
+    <div class="slide s14-bg">
+      <div class="rubric-title anim-fade-up">CÓMO <span>TE EVALÚO</span> HOY</div>
+      <div class="rubric-table anim-fade-up">
+        <div class="rubric-header">
+          <div class="rh-cell">EVIDENCIA</div>
+          <div class="rh-cell">%</div>
+          <div class="rh-cell">QUÉ SE EVALÚA</div>
+        </div>
+        <div class="rubric-row">
+          <div class="rr-cell">🖼️ Remake digital del afiche clásico <small style="color:rgba(245,240,232,0.4)">(individual, comparas con tu pareja)</small></div>
+          <div class="rr-cell">35%</div>
+          <div class="rr-cell">Fidelidad al original (concepto respetado), adaptación creativa al contexto digital actual, dominio de Canva visible en el resultado</div>
+        </div>
+        <div class="rubric-row">
+          <div class="rr-cell">🎨 Portada de revista al estilo de un movimiento histórico <small style="color:rgba(245,240,232,0.4)">(individual)</small></div>
+          <div class="rr-cell">35%</div>
+          <div class="rr-cell">Identificación correcta del estilo (Bauhaus/Art Deco/Suizo/Pop Art), aplicación de sus elementos visuales específicos, composición general</div>
+        </div>
+        <div class="rubric-row">
+          <div class="rr-cell">📓 Guía de estilo visual de la Revista Digital <small style="color:rgba(245,240,232,0.4)">(grupal · sesión 2)</small></div>
+          <div class="rr-cell">30%</div>
+          <div class="rr-cell">Coherencia visual entre logotipo, paleta y tipografía; justificación de las decisiones tomadas; evidencia de trabajo en equipo</div>
+        </div>
+      </div>
+      <div class="rubric-total anim-fade-up">
+        <div class="total-label">TOTAL SESIÓN 2</div>
+        <div class="total-num">100%</div>
+      </div>
+      <div class="slide-label">14 / 15</div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 15: CIERRE ═══════════════ -->
+    <div class="slide s15-bg">
+      <div class="cierre-bg-text">DISEÑO</div>
+      <div class="cierre-content anim-fade-up">
+        <div class="cierre-tag">// FIN DE LA SESIÓN 2 · COMUNICACIÓN VISUAL</div>
+        <div class="cierre-title">
+          HOY<br>
+          <span class="accent">APRENDISTE</span><br>
+          A VER
+        </div>
+        <div class="cierre-sub">El mundo visual nunca volverá a ser lo mismo para ustedes. Un post, una app, una marca — ahora saben el lenguaje detrás de cada decisión.</div>
+        <div class="cierre-words">
+          <div class="cw-pill">Bauhaus 🔴</div>
+          <div class="cw-pill">Art Deco 💎</div>
+          <div class="cw-pill">Diseño Suizo ▦</div>
+          <div class="cw-pill">Pop Art 🎨</div>
+          <div class="cw-pill">Jerarquía 👑</div>
+          <div class="cw-pill">Contraste ⚫⚪</div>
+        </div>
+        <div class="cierre-cta">
+          <div class="cierre-line"></div>
+          PRÓXIMA SESIÓN: EL LENGUAJE SECRETO DEL COLOR
+          <div class="cierre-line"></div>
+        </div>
+      </div>
+      <div class="slide-label">15 / 15</div>
+    </div>
+
+  </div><!-- /slides -->
+
+  <!-- NAVIGATION -->
+  <div id="nav">
+    <button class="nav-btn" id="btn-prev" onclick="changeSlide(-1)">&#8592;</button>
+    <div id="slide-counter">01 / 14</div>
+    <button class="nav-btn" id="btn-next" onclick="changeSlide(1)">&#8594;</button>
+  </div>
+
+  <div id="kb-hint">
+    <span class="kbd">←</span><span class="kbd">→</span> NAVEGAR
+  </div>
+</div><!-- /app -->
+
+<script>
+const TOTAL = 15;
+let current = 0;
+
+const slidesContainer = document.getElementById('slides');
+const progress = document.getElementById('progress');
+const allSlides = document.querySelectorAll('.slide');
+const mobDots = document.getElementById('mob-dots');
+
+// Build mobile dots
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'mob-dot' + (i === 0 ? ' active' : '');
+  mobDots.appendChild(d);
+}
+const dots = mobDots.querySelectorAll('.mob-dot');
+
+function goTo(n) {
+  if (n < 0 || n >= TOTAL) return;
+  allSlides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = n;
+  slidesContainer.style.transform = `translateX(-${current * 100}%)`;
+  allSlides[current].classList.add('active');
+  dots[current].classList.add('active');
+  progress.style.width = `${((current+1)/TOTAL)*100}%`;
+  // re-trigger animations
+  allSlides[current].querySelectorAll('.anim-fade-up').forEach(el => {
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = '';
+  });
+  // scroll slide to top on mobile
+  allSlides[current].scrollTop = 0;
+}
+
+function changeSlide(dir) { goTo(current + dir); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')                    { e.preventDefault(); changeSlide(-1); }
+});
+
+// Touch/swipe
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+document.addEventListener('touchend',   e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 60) changeSlide(dx < 0 ? 1 : -1);
+});
+
+// Fullscreen
+document.getElementById('fullscreen-btn').addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen();
+    document.getElementById('fullscreen-btn').textContent = '✕ SALIR PANTALLA COMPLETA';
+  } else {
+    document.exitFullscreen();
+    document.getElementById('fullscreen-btn').textContent = '⛶ PANTALLA COMPLETA';
+  }
+});
+
+// Quiz reveal
+function revealCard(el) {
+  el.classList.toggle('revealed');
+}
+
+// Init
+goTo(0);
+</script>
+</body>
+</html>
